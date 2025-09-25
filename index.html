@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoReward RVM</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌱 EcoReward RVM</h1>
+            <p>Recycle bottles and cans for rewards!</p>
+        </header>
+
+        <div class="rvm-interface">
+            <!-- Status Display -->
+            <div class="status-panel">
+                <div class="status-item">
+                    <span class="label">Items Deposited:</span>
+                    <span id="item-count" class="value">0</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Total Value:</span>
+                    <span id="total-value" class="value">₹0.00</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Eco Points:</span>
+                    <span id="eco-points" class="value">0</span>
+                </div>
+            </div>
+
+            <!-- Item Selection -->
+            <div class="item-selection">
+                <h3>Select Item Type to Deposit</h3>
+                <div class="item-buttons">
+                    <button class="item-btn" data-type="plastic-bottle" data-value="2.00" data-points="10">
+                        🍶 Plastic Bottle<br><small>₹2.00 • 10 pts</small>
+                    </button>
+                    <button class="item-btn" data-type="glass-bottle" data-value="5.00" data-points="15">
+                        🍺 Glass Bottle<br><small>₹5.00 • 15 pts</small>
+                    </button>
+                    <button class="item-btn" data-type="aluminum-can" data-value="3.00" data-points="12">
+                        🔵 Aluminum Can<br><small>₹3.00 • 12 pts</small>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Deposit Area -->
+            <div class="deposit-area">
+                <div id="deposit-slot" class="deposit-slot">
+                    <p>💡 Insert Item Here</p>
+                    <div id="processing" class="processing hidden">
+                        <div class="spinner"></div>
+                        <p>Processing item...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="transaction-history">
+                <h3>Recent Deposits</h3>
+                <div id="history-list" class="history-list">
+                    <p class="no-transactions">No transactions yet</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button id="print-receipt" class="action-btn primary" disabled>
+                    📋 Print Receipt
+                </button>
+                <button id="redeem-voucher" class="action-btn secondary" disabled>
+                    🎫 Redeem Voucher
+                </button>
+                <button id="clear-session" class="action-btn danger">
+                    🗑️ Clear Session
+                </button>
+            </div>
+        </div>
+
+        <!-- Receipt Modal -->
+        <div id="receipt-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="receipt-content" class="receipt">
+                    <!-- Receipt content will be generated here -->
+                </div>
+                <button id="download-receipt" class="action-btn primary">Print/Save as PDF</button>
+            </div>
+        </div>
+
+        <!-- Voucher Modal -->
+        <div id="voucher-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div class="voucher">
+                    <h3>🎫 Reward Voucher</h3>
+                    <div id="voucher-content">
+                        <!-- Voucher content will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden print receipt container -->
+    <div id="print-receipt-container" class="print-only">
+        <!-- Print content will be generated here -->
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
